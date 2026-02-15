@@ -6,6 +6,58 @@ import asyncio
 from agents.analyzer.search import search_hacker_news
 from agents.analyzer.blog_crawler import crawl_articles
 from agents.analyzer.store import ArticleStore
+from utilities.whatsapp_messenger import send_whatsapp_message
+from datetime import datetime
+
+
+def send_news_to_whatsapp(articles: list, whatsapp_numbers: list) -> None:
+    """
+    Send formatted news summary to WhatsApp numbers.
+
+    Args:
+        articles: List of article dictionaries with title, url, content_length, and code_snippets
+        whatsapp_numbers: List of WhatsApp phone numbers in format "phoneNumber@c.us"
+    """
+    if not articles:
+        print("\n⚠ No articles to send - no content was stored")
+        return
+
+    # Create a formatted message with news titles and links
+    current_date = datetime.now().strftime("%B %d, %Y")
+    message_header = "📰 *Latest Tech News - Filtered for You*\n"
+    message_header += f"📅 Date: {current_date}\n"
+    message_header += f"📊 Total Articles: {len(articles)}\n"
+    message_header += "=" * 40 + "\n\n"
+
+    news_items = []
+    for i, article in enumerate(articles, 1):
+        title = article['title']
+        url = article['url']
+        content_length = article.get('content_length', 0)
+        has_code = len(article.get('code_snippets', [])) > 0
+
+        news_item = f"*{i}. {title}*\n"
+        news_item += f"🔗 {url}\n"
+        news_item += f"📝 Length: {content_length} chars"
+        if has_code:
+            news_item += " | 💻 Has Code"
+        news_item += "\n"
+
+        news_items.append(news_item)
+
+    # Combine all into final message
+    final_message = message_header + "\n".join(news_items)
+    final_message += "\n" + "=" * 40 + "\n"
+    final_message += "✨ Happy Reading! ✨"
+
+    # Send to WhatsApp numbers
+    print(f"\n📱 Sending news summary to {len(whatsapp_numbers)} WhatsApp number(s)...")
+    for phone_number in whatsapp_numbers:
+        try:
+            send_whatsapp_message(phone_number, final_message)
+            print(f"   ✓ Sent to {phone_number}")
+        except Exception as e:
+            print(f"   ✗ Failed to send to {phone_number}: {e}")
 
 
 async def main():
@@ -90,7 +142,21 @@ async def main():
         print(f"   - {key}: {value}")
 
     print("\n" + "="*80)
-    print("STEP 4: Display Aggregated Data")
+    print("STEP 4: Send Latest News to WhatsApp")
+    print("="*80)
+
+    # WhatsApp numbers to send to
+    whatsapp_numbers = [
+        "918015623439@c.us",
+        "917204381390@c.us"
+    ]
+
+    # Send news summary to WhatsApp
+    send_news_to_whatsapp(articles_with_content, whatsapp_numbers)
+
+
+    print("\n" + "="*80)
+    print("STEP 5: Display Aggregated Data")
     print("="*80)
 
     # Display the aggregated data

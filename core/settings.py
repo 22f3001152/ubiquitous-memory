@@ -1,5 +1,5 @@
 """Settings configuration using pydantic-settings."""
-
+from pathlib import Path
 from typing import Optional
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -9,7 +9,7 @@ class Settings(BaseSettings):
     """Settings for Azure OpenAI API configuration."""
 
     model_config = SettingsConfigDict(
-        env_file=".env",
+        env_file=str(Path(__file__).parent.parent / ".env"),
         env_file_encoding="utf-8",
         extra="ignore",
         case_sensitive=False,
@@ -26,10 +26,7 @@ class Settings(BaseSettings):
     azure_openai_timeout: int = 60
     azure_openai_max_retries: int = 3
 
-    # LinkedIn Settings
-    linkedin_client_id: Optional[str] = None
-    linkedin_client_secret: Optional[str] = None
-    linkedin_redirect_uri: str = "http://localhost:8000/callback"
-    linkedin_access_token: Optional[str] = None
-    linkedin_refresh_token: Optional[str] = None
+    # WhatsApp settings (optional until properly configured)
+    whatsapp_api_instance_id: Optional[str] = None
+    whatsapp_api_token: Optional[str] = None
 
