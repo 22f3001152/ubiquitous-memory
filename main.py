@@ -33,32 +33,20 @@ def main():
     # Handle different agents
     if args.agent == "jokes":
         jokes_agent = JokesAgent(client_factory)
-        whatsapp_numbers = [
-            "918015623439@c.us",
-            "917204381390@c.us"
-        ]
-
         if args.context:
             print(f"Getting a joke about: {args.context}...")
-            joke = jokes_agent.tell_joke(context=args.context, whatsapp_numbers=whatsapp_numbers)
+            joke = jokes_agent.tell_joke(context=args.context)
         else:
             print("Getting a random joke from the AI...")
-            joke = jokes_agent.tell_joke(whatsapp_numbers=whatsapp_numbers)
-
+            joke = jokes_agent.tell_joke()
         print(f"\n{joke}\n")
-
     elif args.agent == "news":
         print("="*80)
         print("NEWS AGGREGATOR AGENT")
         print("="*80)
         print("Starting news aggregation and filtering...\n")
-
-        # Run the async news orchestrator
         asyncio.run(news_main())
 
-        print("\n✅ News aggregation complete!")
-        print("📱 News summary has been sent to WhatsApp")
-        print("💾 Articles stored in search_data.db")
 
 
 if __name__ == "__main__":

@@ -374,9 +374,9 @@ class ArticleStore:
         """
         with sqlite3.connect(self.db_path) as conn:
             cursor = conn.cursor()
-            cursor.execute("DELETE FROM code_snippets")
-            cursor.execute("DELETE FROM article_references")
-            cursor.execute("DELETE FROM articles")
+            cursor.execute("DELETE FROM code_snippets WHERE 1=1")
+            cursor.execute("DELETE FROM article_references WHERE 1=1")
+            cursor.execute("DELETE FROM articles WHERE 1=1")
             conn.commit()
             if not silent:
                 print("✓ All data cleared from database")

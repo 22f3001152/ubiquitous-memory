@@ -26,7 +26,4 @@ class Settings(BaseSettings):
     azure_openai_timeout: int = 60
     azure_openai_max_retries: int = 3
 
-    # WhatsApp settings (optional until properly configured)
-    whatsapp_api_instance_id: Optional[str] = None
-    whatsapp_api_token: Optional[str] = None
 
